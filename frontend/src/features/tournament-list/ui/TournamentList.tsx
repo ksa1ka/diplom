@@ -162,7 +162,7 @@ export function TournamentList({
               </div>
               <CardHeader>
                 <CardTitle className="text-lg font-bold tracking-tight">{t.title}</CardTitle>
-                <CardDescription className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary/90">
+                <CardDescription className="text-sm font-semibold uppercase tracking-[0.18em] text-primary/90">
                   {tournamentGameLabel(t.game)} · {tournamentStatusLabel(t.status)} · {tournamentFormatLabel(t.format)}
                 </CardDescription>
               </CardHeader>

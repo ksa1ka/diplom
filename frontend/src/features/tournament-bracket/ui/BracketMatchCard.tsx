@@ -82,8 +82,8 @@ export function BracketMatchCard({
       />
       <div className="relative flex flex-col gap-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-primary/90">Матч</span>
-          <span className="rounded-lg border border-border/90 bg-muted/60 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-muted-foreground">
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-primary/90">Матч</span>
+          <span className="rounded-lg border border-border/90 bg-muted/60 px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-muted-foreground">
             #{match.position}
           </span>
         </div>
@@ -108,11 +108,11 @@ export function BracketMatchCard({
             aria-hidden
           >
             {hasBothTeams ? (
-              <span className="rounded-full border border-border/90 bg-muted/60 px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="rounded-full border border-border/90 bg-muted/60 px-2.5 py-0.5 font-mono text-xs font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
                 VS
               </span>
             ) : (
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-muted-foreground/70">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">
                 —
               </span>
             )}
@@ -145,7 +145,7 @@ export function BracketMatchCard({
             noValidate
           >
             <div className="flex items-end gap-2">
-              <label className="flex flex-1 flex-col gap-1 font-mono text-[10px] font-semibold text-muted-foreground">
+              <label className="flex flex-1 flex-col gap-1 font-mono text-xs font-semibold text-muted-foreground">
                 A
                 <input
                   type="number"
@@ -155,7 +155,7 @@ export function BracketMatchCard({
                   {...form.register('scoreA')}
                 />
               </label>
-              <label className="flex flex-1 flex-col gap-1 font-mono text-[10px] font-semibold text-muted-foreground">
+              <label className="flex flex-1 flex-col gap-1 font-mono text-xs font-semibold text-muted-foreground">
                 B
                 <input
                   type="number"
@@ -167,7 +167,7 @@ export function BracketMatchCard({
               </label>
             </div>
             {(form.formState.errors.scoreA || form.formState.errors.scoreB) && (
-              <p className="text-[11px] text-destructive">
+              <p className="text-sm text-destructive">
                 {form.formState.errors.scoreA?.message ?? form.formState.errors.scoreB?.message}
               </p>
             )}
@@ -236,7 +236,7 @@ export function BracketMatchCard({
         ) : null}
 
         {!hasBothTeams && !finished ? (
-          <p className="mt-1 border-t border-border/80 pt-2 text-center text-[11px] font-medium text-muted-foreground">
+          <p className="mt-1 border-t border-border/80 pt-2 text-center text-sm font-medium text-muted-foreground">
             Ожидание соперника
           </p>
         ) : null}

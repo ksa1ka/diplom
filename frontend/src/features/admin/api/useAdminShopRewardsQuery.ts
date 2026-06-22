@@ -35,9 +35,46 @@ export function useUpdateShopRewardImageMutation() {
       return data.reward
     },
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: adminShopRewardsQueryKey })
-      void queryClient.invalidateQueries({ queryKey: ['fantasy-shop', 'rewards'] })
-      void queryClient.invalidateQueries({ queryKey: ['fantasy-shop', 'me'] })
+      invalidateShopRewardCaches(queryClient)
     },
   })
+}
+
+export type CreateShopRewardInput = {
+  title: string
+  description: string
+  price: number
+  image: string
+  sortOrder?: number
+}
+
+export function useCreateShopRewardMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (body: CreateShopRewardInput) => {
+      const { data } = await api.post<PatchResponse>('/admin/shop-rewards', body)
+      return data.reward
+    },
+    onSuccess: () => {
+      invalidateShopRewardCaches(queryClient)
+    },
+  })
+}
+
+export function useDeleteShopRewardMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (rewardId: string) => {
+      await api.delete(`/admin/shop-rewards/${rewardId}`)
+    },
+    onSuccess: () => {
+      invalidateShopRewardCaches(queryClient)
+    },
+  })
+}
+
+function invalidateShopRewardCaches(queryClient: ReturnType<typeof useQueryClient>) {
+  void queryClient.invalidateQueries({ queryKey: adminShopRewardsQueryKey })
+  void queryClient.invalidateQueries({ queryKey: ['fantasy-shop', 'rewards'] })
+  void queryClient.invalidateQueries({ queryKey: ['fantasy-shop', 'me'] })
 }

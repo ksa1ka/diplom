@@ -33,7 +33,7 @@ const envSchema = z.object({
   TRUST_PROXY: z.string().default('false'),
   /** Max JSON body size (bytes string), e.g. `256kb` */
   JSON_BODY_LIMIT: z.string().default('256kb'),
-  RATE_LIMIT_API_MAX: z.coerce.number().int().positive().default(300),
+  RATE_LIMIT_API_MAX: z.coerce.number().int().positive().default(3000),
   RATE_LIMIT_API_WINDOW_MS: z.coerce.number().int().positive().default(15 * 60 * 1000),
   RATE_LIMIT_AUTH_MAX: z.coerce.number().int().positive().default(25),
   RATE_LIMIT_AUTH_WINDOW_MS: z.coerce.number().int().positive().default(15 * 60 * 1000),

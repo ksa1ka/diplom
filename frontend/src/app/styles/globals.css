@@ -5,34 +5,34 @@
 @layer base {
   :root {
     /*
-     * Тёмная vaporwave-арена: приглушённые сине-фиолетово-розовые тона.
+     * Светлая vaporwave-арена: мягкие сине-фиолетово-розовые тона.
      */
-    --background: 252 24% 7%;
-    --foreground: 240 16% 92%;
-    --card: 252 20% 9%;
-    --card-foreground: 240 14% 91%;
-    --popover: 252 20% 8%;
-    --popover-foreground: 240 16% 92%;
-    --primary: 288 52% 48%;
+    --background: 260 20% 98%;
+    --foreground: 252 28% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 252 24% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 252 28% 12%;
+    --primary: 288 52% 42%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 252 16% 13%;
-    --secondary-foreground: 240 12% 85%;
-    --muted: 252 14% 14%;
-    --muted-foreground: 245 10% 55%;
-    --accent: 220 32% 38%;
-    --accent-foreground: 240 14% 90%;
-    --destructive: 0 62% 45%;
+    --secondary: 260 18% 94%;
+    --secondary-foreground: 252 20% 22%;
+    --muted: 260 14% 93%;
+    --muted-foreground: 252 10% 42%;
+    --accent: 265 35% 88%;
+    --accent-foreground: 265 40% 28%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 252 12% 20%;
-    --input: 252 18% 11%;
-    --ring: 285 48% 52%;
+    --border: 260 12% 88%;
+    --input: 260 14% 92%;
+    --ring: 285 48% 48%;
     --radius: 0.375rem;
-    --chart-1: 220 40% 45%;
-    --chart-2: 265 42% 48%;
-    --chart-3: 290 45% 46%;
-    --chart-4: 310 40% 44%;
-    --chart-5: 230 32% 40%;
-    --glass-highlight: 280 35% 42%;
+    --chart-1: 220 55% 48%;
+    --chart-2: 265 52% 50%;
+    --chart-3: 290 50% 48%;
+    --chart-4: 310 48% 46%;
+    --chart-5: 230 45% 44%;
+    --glass-highlight: 280 35% 55%;
   }
 }
 
@@ -41,24 +41,24 @@
     @apply border-border;
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     min-height: 100%;
-    background-color: hsl(252 24% 6%);
+    background-color: hsl(260 20% 97%);
     background-image:
-      radial-gradient(ellipse 60% 50% at 88% 92%, hsl(300 38% 16% / 0.45), transparent 58%),
-      radial-gradient(ellipse 50% 45% at 12% 8%, hsl(220 32% 12% / 0.5), transparent 52%),
+      radial-gradient(ellipse 60% 50% at 88% 92%, hsl(300 40% 92% / 0.6), transparent 58%),
+      radial-gradient(ellipse 50% 45% at 12% 8%, hsl(220 35% 92% / 0.55), transparent 52%),
       linear-gradient(
         145deg,
-        hsl(222 28% 8%) 0%,
-        hsl(258 26% 10%) 38%,
-        hsl(280 24% 12%) 68%,
-        hsl(300 22% 11%) 100%
+        hsl(220 25% 97%) 0%,
+        hsl(258 22% 96%) 38%,
+        hsl(280 20% 95%) 68%,
+        hsl(300 18% 94%) 100%
       );
     background-attachment: fixed;
   }
   body {
-    @apply font-sans text-foreground antialiased;
+    @apply font-sans text-base text-foreground antialiased;
     min-height: 100%;
     background: transparent;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
@@ -100,14 +100,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 35%, hsl(252 28% 4% / 0.55) 100%);
+  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 35%, hsl(260 20% 70% / 0.08) 100%);
 }
 
 .esports-mesh::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
@@ -119,7 +119,7 @@
     @apply relative overflow-hidden rounded-lg border border-border/80 bg-card/90 shadow-glass backdrop-blur-xl;
     box-shadow:
       0 0 0 1px hsl(var(--primary) / 0.08) inset,
-      0 16px 40px -20px hsl(250 30% 5% / 0.65);
+      0 16px 40px -20px hsl(260 30% 50% / 0.12);
   }
 
   .glass-panel::before {
@@ -129,8 +129,8 @@
     border-radius: inherit;
     background: linear-gradient(
       155deg,
-      hsl(280 35% 42% / 0.05) 0%,
-      hsl(300 40% 38% / 0.03) 40%,
+      hsl(280 35% 55% / 0.06) 0%,
+      hsl(300 40% 50% / 0.04) 40%,
       transparent 65%
     );
     pointer-events: none;
@@ -140,7 +140,7 @@
     @apply relative border-b border-border/80 bg-card/80 shadow-nav backdrop-blur-2xl;
     box-shadow:
       0 0 0 1px hsl(var(--primary) / 0.06) inset,
-      0 8px 28px -14px hsl(250 30% 5% / 0.5);
+      0 8px 28px -14px hsl(260 30% 50% / 0.1);
   }
 
   .glass-navbar::after {
@@ -153,8 +153,8 @@
     background: linear-gradient(
       90deg,
       transparent,
-      hsl(230 35% 38% / 0.35),
-      hsl(290 45% 42% / 0.4),
+      hsl(230 35% 55% / 0.3),
+      hsl(290 45% 50% / 0.35),
       transparent
     );
     pointer-events: none;
@@ -164,11 +164,11 @@
     @apply border-border/80 bg-card/90 backdrop-blur-xl;
     box-shadow:
       1px 0 0 0 hsl(var(--primary) / 0.07) inset,
-      8px 0 32px -20px hsl(250 30% 5% / 0.45);
+      8px 0 32px -20px hsl(260 30% 50% / 0.08);
   }
 
   .sidebar-nav-tile {
-    @apply relative flex min-h-[2.75rem] w-full items-center overflow-hidden rounded-md border border-border/80 bg-card/90 px-3 py-2.5 text-center text-sm font-semibold leading-snug text-foreground shadow-inner-glow backdrop-blur-sm transition-all duration-200;
+    @apply relative flex min-h-[2.75rem] w-full items-center overflow-hidden rounded-md border border-border/80 bg-card/90 px-3 py-2.5 text-center text-base font-semibold leading-snug text-foreground shadow-inner-glow backdrop-blur-sm transition-all duration-200;
     box-shadow: 0 0 0 1px hsl(var(--primary) / 0.04) inset;
   }
 
@@ -187,7 +187,7 @@
 
   /** Приглушённый сине-фиолетово-розовый акцент */
   .text-esports-accent {
-    @apply bg-gradient-to-r from-slate-400 via-violet-400 to-fuchsia-500 bg-clip-text font-bold text-transparent;
+    @apply bg-gradient-to-r from-violet-700 via-purple-600 to-fuchsia-600 bg-clip-text font-bold text-transparent;
   }
 
   .neon-edge-top {

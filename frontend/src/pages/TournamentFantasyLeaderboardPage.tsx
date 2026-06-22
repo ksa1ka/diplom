@@ -32,6 +32,7 @@ export function TournamentFantasyLeaderboardPage() {
     queryFn: () => fantasyService.getTournamentLeaderboard(tournamentId as string, { limit: 50 }),
     enabled: Boolean(tournamentId),
     refetchInterval: 12_000,
+    refetchIntervalInBackground: false,
   })
 
   const recalcMutation = useMutation({
@@ -48,9 +49,12 @@ export function TournamentFantasyLeaderboardPage() {
   if (tournamentQuery.isPending) return <PageLoader message="Загрузка…" />
 
   if (tournamentQuery.isError || !tournamentQuery.data) {
+    const errorMessage = tournamentQuery.isError
+      ? getRestErrorMessage(tournamentQuery.error, 'Не удалось загрузить турнир.')
+      : 'Не удалось загрузить турнир.'
     return (
       <PageContainer title="Таблица лидеров" tagline="Ошибка">
-        <p className="text-sm text-destructive">Не удалось загрузить турнир.</p>
+        <p className="text-sm text-destructive">{errorMessage}</p>
         <Button asChild className="mt-4" variant="outline">
           <Link to="/tournaments">К турнирам</Link>
         </Button>
@@ -148,7 +152,7 @@ export function TournamentFantasyLeaderboardPage() {
                           {entry.selections.map((s) => (
                             <span
                               key={s.team.id}
-                              className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] text-muted-foreground"
+                              className="rounded-md border border-border bg-background px-2 py-0.5 text-sm text-muted-foreground"
                             >
                               {s.team.name}
                             </span>
@@ -162,7 +166,7 @@ export function TournamentFantasyLeaderboardPage() {
                         >
                           {entry.points}
                         </motion.span>
-                        <span className="text-center text-[10px] text-muted-foreground sm:text-right">
+                        <span className="text-center text-xs text-muted-foreground sm:text-right">
                           состав {entry.rosterPoints} · прогнозы {entry.fantasyPredictionPoints} · бонусы {entry.fantasyBonusPoints}
                         </span>
                       </motion.div>

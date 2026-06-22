@@ -95,7 +95,7 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Админ</p>
+        <p className="text-sm font-bold uppercase tracking-[0.22em] text-primary">Админ</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
           Панель <span className="text-primary">управления</span>
         </h1>

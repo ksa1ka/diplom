@@ -3,7 +3,7 @@ import { Toaster as Sonner } from 'sonner'
 
 type ToasterProps = ComponentProps<typeof Sonner>
 
-const Toaster = ({ theme = 'dark', ...props }: ToasterProps) => {
+const Toaster = ({ theme = 'light', ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme}

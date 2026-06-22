@@ -42,7 +42,7 @@ export function BracketTeamDragLayer() {
       transition={{ type: 'spring', stiffness: 420, damping: 30 }}
     >
       <span className="truncate text-sm font-semibold">{item.team.name}</span>
-      <span className="shrink-0 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Слот</span>
+      <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">Слот</span>
     </motion.div>
   )
 }

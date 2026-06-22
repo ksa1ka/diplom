@@ -16,6 +16,7 @@ export const apiLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many requests' },
   validate: forwardedHeaderValidate,
+  skipSuccessfulRequests: true,
 })
 
 export const authLoginRegisterLimiter = rateLimit({

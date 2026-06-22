@@ -166,7 +166,7 @@ export function AdminUsersPage() {
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Пользователи</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Пользователи</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">Зарегистрированные аккаунты</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Назначайте роль «Администратор» любому пользователю — админов на платформе может быть несколько.

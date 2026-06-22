@@ -73,7 +73,7 @@ export function ScheduleMatchCard({
 
       <div className="space-y-1 text-sm font-medium">
         <p className={match.winnerId === match.teamAId ? 'text-primary' : ''}>{nameA}</p>
-        <p className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">vs</p>
+        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">vs</p>
         <p className={match.winnerId === match.teamBId ? 'text-primary' : ''}>{nameB}</p>
       </div>
 
@@ -90,14 +90,14 @@ export function ScheduleMatchCard({
           })}
         >
           <div>
-            <label className="text-[10px] text-muted-foreground">Счёт A</label>
+            <label className="text-xs text-muted-foreground">Счёт A</label>
             <input
               className="mt-0.5 w-16 rounded-md border border-input bg-background px-2 py-1 font-mono text-sm"
               {...form.register('scoreA')}
             />
           </div>
           <div>
-            <label className="text-[10px] text-muted-foreground">Счёт B</label>
+            <label className="text-xs text-muted-foreground">Счёт B</label>
             <input
               className="mt-0.5 w-16 rounded-md border border-input bg-background px-2 py-1 font-mono text-sm"
               {...form.register('scoreB')}

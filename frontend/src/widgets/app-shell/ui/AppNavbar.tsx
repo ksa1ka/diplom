@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 import { LifeBuoy, LogOut, Shield, Trophy } from 'lucide-react'
 
 import { Link, NavLink, useLocation } from 'react-router-dom'
@@ -31,7 +29,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 
   cn(
 
-    'relative shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-xs font-semibold uppercase tracking-wide transition-all duration-200 sm:px-3 sm:text-sm',
+    'relative shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold uppercase tracking-wide transition-all duration-200 sm:px-3 sm:text-base',
 
     isActive
 
@@ -87,17 +85,7 @@ export function AppNavbar() {
 
   return (
 
-    <motion.header
-
-      initial={{ y: -14, opacity: 0 }}
-
-      animate={{ y: 0, opacity: 1 }}
-
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-
-      className="glass-navbar sticky top-0 z-50"
-
-    >
+    <header className="glass-navbar sticky top-0 z-50">
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6">
 
@@ -113,7 +101,7 @@ export function AppNavbar() {
 
             </span>
 
-            <span className="font-display hidden text-base font-bold uppercase tracking-[0.12em] text-foreground sm:inline sm:text-lg">
+            <span className="font-display hidden text-lg font-bold uppercase tracking-[0.12em] text-foreground sm:inline sm:text-xl">
 
               Tour<span className="text-esports-accent"> Arena</span>
 
@@ -133,7 +121,7 @@ export function AppNavbar() {
 
                   to="/profile"
 
-                  className="hidden max-w-[14rem] items-center gap-2 rounded-md border border-border/90 bg-card/95 px-2 py-1.5 text-xs text-muted-foreground shadow-inner-glow backdrop-blur-sm transition-all duration-200 hover:border-primary/40 hover:text-foreground sm:max-w-[16rem] md:flex lg:max-w-[18rem] lg:px-2.5 lg:py-2 lg:text-sm"
+                  className="hidden max-w-[14rem] items-center gap-2 rounded-md border border-border/90 bg-card/95 px-2 py-1.5 text-sm text-muted-foreground shadow-inner-glow backdrop-blur-sm transition-all duration-200 hover:border-primary/40 hover:text-foreground sm:max-w-[16rem] md:flex lg:max-w-[18rem] lg:px-2.5 lg:py-2 lg:text-base"
 
                 >
 
@@ -314,7 +302,7 @@ export function AppNavbar() {
 
       </div>
 
-    </motion.header>
+    </header>
 
   )
 

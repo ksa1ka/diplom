@@ -49,15 +49,15 @@ export function PageContainer({
           <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
             {titleAside ? <div className="shrink-0 sm:pb-0.5">{titleAside}</div> : null}
             <div className="min-w-0 flex-1 space-y-3">
-            <div className="inline-flex items-center gap-2 rounded border border-border bg-card/80 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-[11px]">
+            <div className="inline-flex items-center gap-2 rounded border border-border bg-card/80 px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-sm">
               <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-primary" aria-hidden />
               {tagline}
             </div>
-            <h1 className="font-display max-w-4xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
               {title}
             </h1>
             {description ? (
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+              <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>
             ) : null}
             </div>
           </div>

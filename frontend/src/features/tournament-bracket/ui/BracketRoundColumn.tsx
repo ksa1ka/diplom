@@ -52,10 +52,10 @@ export function BracketRoundColumn({
     >
       <div className="sticky top-0 z-10 rounded-2xl border border-border/90 bg-card/95 py-3 pl-3.5 pr-3 shadow-card backdrop-blur-xl sm:border-border/90 sm:shadow-inner-glow">
         <div className="flex items-start justify-between gap-2">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-primary/85">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-primary/85">
             Этап {roundIndex}/{totalRounds}
           </p>
-          <span className="rounded-lg border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-primary">
+          <span className="rounded-lg border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-primary">
             R{round}
           </span>
         </div>

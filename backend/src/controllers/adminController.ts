@@ -41,3 +41,21 @@ export async function updateShopRewardImage(req: Request, res: Response) {
   const reward = await adminService.updateShopRewardImage(rewardId, body.image)
   res.json({ reward })
 }
+
+export async function createShopReward(req: Request, res: Response) {
+  const body = req.body as {
+    title: string
+    description: string
+    price: number
+    image: string
+    sortOrder?: number
+  }
+  const reward = await adminService.createShopReward(body)
+  res.status(201).json({ reward })
+}
+
+export async function deleteShopReward(req: Request, res: Response) {
+  const rewardId = req.params.rewardId as string
+  await adminService.deleteShopReward(rewardId)
+  res.status(204).send()
+}

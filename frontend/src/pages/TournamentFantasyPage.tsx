@@ -166,9 +166,12 @@ export function TournamentFantasyPage() {
   if (tournamentQuery.isPending) return <PageLoader message="Загрузка фэнтези…" />
 
   if (tournamentQuery.isError || !tournamentQuery.data) {
+    const errorMessage = tournamentQuery.isError
+      ? getRestErrorMessage(tournamentQuery.error, 'Не удалось загрузить турнир.')
+      : 'Не удалось загрузить турнир.'
     return (
       <PageContainer title="Фэнтези-лига" tagline="Ошибка">
-        <p className="text-sm text-destructive">Не удалось загрузить турнир.</p>
+        <p className="text-sm text-destructive">{errorMessage}</p>
         <Button asChild className="mt-4" variant="outline">
           <Link to="/tournaments">К турнирам</Link>
         </Button>
@@ -255,17 +258,17 @@ export function TournamentFantasyPage() {
                   {meQuery.data ? (
                     <div className="flex flex-wrap gap-6 rounded-xl border border-primary/25 bg-card/60 px-5 py-4 text-sm shadow-glow-sm backdrop-blur-sm">
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Место</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Место</p>
                         <p className="mt-1 font-mono text-3xl font-extrabold tabular-nums text-foreground drop-shadow-[0_0_16px_hsl(var(--primary)/0.25)]">
                           #{meQuery.data.rank}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Всего</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Всего</p>
                         <p className="mt-1 font-mono text-3xl font-extrabold tabular-nums text-foreground">{meQuery.data.points}</p>
                       </div>
                       <div className="min-w-[8rem] border-l border-border/90 pl-6">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Разбивка</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Разбивка</p>
                         <ul className="mt-1 space-y-0.5 text-xs text-muted-foreground">
                           <li>Состав: {meQuery.data.rosterPoints}</li>
                           <li>Прогнозы: {meQuery.data.fantasyPredictionPoints}</li>
@@ -285,9 +288,9 @@ export function TournamentFantasyPage() {
                             aria-hidden
                           />
                           <div>
-                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Лучший игрок</p>
+                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Лучший игрок</p>
                             <p className="text-sm font-semibold">{mvpBadgeTierLabel(meQuery.data.mvpBadgeTier)}</p>
-                            <p className="text-[11px] text-muted-foreground">Верно: {meQuery.data.mvpCorrectCount}</p>
+                            <p className="text-sm text-muted-foreground">Верно: {meQuery.data.mvpCorrectCount}</p>
                           </div>
                         </div>
                       ) : null}
@@ -425,7 +428,7 @@ export function TournamentFantasyPage() {
                             transition={{ duration: 0.55, ease: 'easeOut' }}
                           />
                         </div>
-                        <p className="mt-2 text-[11px] font-medium text-muted-foreground">
+                        <p className="mt-2 text-sm font-medium text-muted-foreground">
                           {row.pointsFromWins} {FANTASY_POINTS_SHORT} за победы
                         </p>
                       </li>

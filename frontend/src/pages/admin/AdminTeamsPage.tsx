@@ -82,7 +82,7 @@ export function AdminTeamsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Таблица</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Таблица</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Команды</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Все команды из базы. Управление составом — в разделе «Команды» или на странице турнира.

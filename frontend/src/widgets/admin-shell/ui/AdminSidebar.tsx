@@ -73,7 +73,7 @@ const navItems = [
   { to: ADMIN_ROUTES.teams, icon: Shield, label: 'Команды' },
   { to: ADMIN_ROUTES.fantasyLeague, icon: Sparkles, label: 'Фэнтези' },
   { to: ADMIN_ROUTES.shopPurchases, icon: ShoppingBag, label: 'Покупки' },
-  { to: ADMIN_ROUTES.shopRewards, icon: ImageIcon, label: 'Фото магазина' },
+  { to: ADMIN_ROUTES.shopRewards, icon: ImageIcon, label: 'Товары магазина' },
   { to: ADMIN_ROUTES.support, icon: LifeBuoy, label: 'Поддержка' },
 ] as const
 
@@ -101,7 +101,7 @@ export function AdminSidebar({ className, onNavigate, variant = 'rail' }: AdminS
     >
       <div className="flex flex-1 flex-col gap-7 p-3 pt-6 lg:p-4">
         <div>
-          <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.24em] text-primary/90">
+          <p className="mb-2 px-1 text-xs font-bold uppercase tracking-[0.24em] text-primary/90">
             Админ-панель
           </p>
           <nav className="flex flex-col gap-1">
@@ -123,7 +123,7 @@ export function AdminSidebar({ className, onNavigate, variant = 'rail' }: AdminS
           <p className="mt-1 leading-relaxed">Здесь собраны ключевые разделы: пользователи, турниры, матчи и магазин.</p>
           <Link
             to="/"
-            className="mt-2 inline-flex text-[11px] font-bold uppercase tracking-wide text-primary transition-colors hover:text-primary/85"
+            className="mt-2 inline-flex text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:text-primary/85"
             onClick={onNavigate}
           >
             ← На сайт

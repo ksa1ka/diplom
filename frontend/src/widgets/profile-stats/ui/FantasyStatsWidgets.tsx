@@ -55,7 +55,7 @@ export function FantasyStatsWidgets({ summary }: FantasyStatsWidgetsProps) {
             <div className="min-w-0">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
               <p className="truncate text-xl font-semibold tabular-nums text-foreground">{value}</p>
-              <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">{hint}</p>
+              <p className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted-foreground">{hint}</p>
             </div>
           </CardContent>
         )

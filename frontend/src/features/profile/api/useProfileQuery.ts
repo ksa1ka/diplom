@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext'
 import { profileQueryKeys } from './profileQueryKeys'
 
 /**
- * Профиль с сервера. staleTime: 0 + refetchOnMount — при переходе между разделами данные не залипают в устаревшем кэше.
+ * Профиль с сервера. staleTime 60s — не дёргаем API на каждый переход между разделами.
  * Синхронизация displayName/avatarUrl в localStorage/шапку — в `useProfileAuthSync` (RootLayout).
  */
 export function useProfileQuery() {
@@ -16,7 +16,7 @@ export function useProfileQuery() {
     queryKey: profileQueryKeys.all,
     queryFn: fetchProfile,
     enabled: Boolean(accessToken),
-    staleTime: 0,
+    staleTime: 60 * 1000,
     refetchOnMount: true,
     refetchOnReconnect: true,
   })

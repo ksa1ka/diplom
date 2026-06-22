@@ -90,7 +90,7 @@ export function TeamMatchHistorySection({
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0 space-y-1">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{roundTitle}</p>
+                    <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{roundTitle}</p>
                     <p className="truncate text-sm font-semibold">
                       <span className="text-foreground">{teamName}</span>
                       <span className="mx-1.5 font-normal text-muted-foreground">vs</span>
@@ -100,7 +100,7 @@ export function TeamMatchHistorySection({
                   </div>
                   <span
                     className={cn(
-                      'shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider',
+                      'shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wider',
                       outcomeStyles(step.outcome),
                     )}
                   >

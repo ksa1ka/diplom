@@ -132,7 +132,7 @@ function SupportTicketThreadView({
                 : 'mr-auto border border-border bg-card text-foreground',
             )}
           >
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {m.role === 'ADMIN' ? 'Поддержка' : 'Вы'} ·{' '}
               {new Date(m.createdAt).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}
             </p>

@@ -427,6 +427,49 @@ export async function updateShopRewardImage(rewardId: string, image: string): Pr
   return updated
 }
 
+export async function createShopReward(input: {
+  title: string
+  description: string
+  price: number
+  image: string
+  sortOrder?: number
+}): Promise<AdminShopRewardListItem> {
+  let sortOrder = input.sortOrder
+  if (sortOrder === undefined) {
+    const maxRow = await prisma.reward.aggregate({ _max: { sortOrder: true } })
+    sortOrder = (maxRow._max.sortOrder ?? 0) + 10
+  }
+
+  return prisma.reward.create({
+    data: {
+      title: input.title.trim(),
+      description: input.description.trim(),
+      price: input.price,
+      image: input.image.trim(),
+      sortOrder,
+    },
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      price: true,
+      image: true,
+      sortOrder: true,
+    },
+  })
+}
+
+export async function deleteShopReward(rewardId: string): Promise<void> {
+  const exists = await prisma.reward.findUnique({
+    where: { id: rewardId },
+    select: { id: true },
+  })
+  if (!exists) {
+    throw new NotFoundError('Товар не найден')
+  }
+  await prisma.reward.delete({ where: { id: rewardId } })
+}
+
 export async function listRewardPurchasesForAdmin(): Promise<AdminRewardPurchaseListItem[]> {
   const rows = await prisma.userReward.findMany({
     select: {

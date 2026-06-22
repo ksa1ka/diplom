@@ -45,7 +45,7 @@ export function RealtimeChat({ scope, tournamentId, title, description, classNam
   const scrollIfPinned = useCallback(() => {
     const el = listRef.current
     if (!el || !stickBottomRef.current) return
-    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+    el.scrollTo({ top: el.scrollHeight, behavior: 'auto' })
   }, [])
 
   useLayoutEffect(() => {
@@ -101,7 +101,7 @@ export function RealtimeChat({ scope, tournamentId, title, description, classNam
           </div>
           <span
             className={cn(
-              'mt-0.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
+              'mt-0.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wider',
               connected ? 'bg-emerald-500/15 text-emerald-700' : 'bg-muted/70 text-muted-foreground',
             )}
           >

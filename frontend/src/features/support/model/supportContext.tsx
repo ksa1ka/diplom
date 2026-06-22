@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 
-import { SupportFab } from '../ui/SupportFab'
-import { SupportModal } from '../ui/SupportModal'
+const SupportFab = lazy(() => import('../ui/SupportFab').then((m) => ({ default: m.SupportFab })))
+const SupportModal = lazy(() => import('../ui/SupportModal').then((m) => ({ default: m.SupportModal })))
 
 type SupportContextValue = {
   openSupport: () => void
@@ -34,8 +34,16 @@ export function SupportProvider({ children }: SupportProviderProps) {
   return (
     <SupportContext.Provider value={value}>
       {children}
-      <SupportModal open={open} onOpenChange={setOpen} />
-      {hideFab ? null : <SupportFab onOpen={openSupport} />}
+      {open ? (
+        <Suspense fallback={null}>
+          <SupportModal open={open} onOpenChange={setOpen} />
+        </Suspense>
+      ) : null}
+      {hideFab ? null : (
+        <Suspense fallback={null}>
+          <SupportFab onOpen={openSupport} />
+        </Suspense>
+      )}
     </SupportContext.Provider>
   )
 }

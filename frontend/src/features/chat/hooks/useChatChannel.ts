@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react'
 import type { ChatMessage, ChatScope, ChatTypingEvent } from '@/features/chat/model/types'
 import { getSocket } from '@/services/socket'
 
+const MAX_CHAT_MESSAGES = 200
+
 type UseChatChannelArgs = {
   accessToken: string | null
   scope: ChatScope
@@ -58,12 +60,12 @@ export function useChatChannel({ accessToken, scope, tournamentId }: UseChatChan
 
     const onHistory = (payload: { scope: ChatScope; tournamentId?: string; messages: ChatMessage[] }) => {
       if (!matchesChannel(payload)) return
-      setMessages(payload.messages)
+      setMessages(payload.messages.slice(-MAX_CHAT_MESSAGES))
     }
 
     const onMessage = (msg: ChatMessage) => {
       if (!matchesChannel(msg)) return
-      setMessages((prev) => [...prev, msg])
+      setMessages((prev) => [...prev, msg].slice(-MAX_CHAT_MESSAGES))
     }
 
     const onTyping = (payload: ChatTypingEvent) => {

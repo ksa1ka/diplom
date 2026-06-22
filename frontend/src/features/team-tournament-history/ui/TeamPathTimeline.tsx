@@ -66,7 +66,7 @@ export function TeamPathTimeline({
                       : 'border-border bg-card hover:border-muted-foreground/40',
                   )}
                 >
-                  <span className="max-w-[6.5rem] truncate text-[11px] font-semibold leading-tight">{title}</span>
+                  <span className="max-w-[6.5rem] truncate text-sm font-semibold leading-tight">{title}</span>
                   <span
                     className={cn(
                       'flex h-9 w-9 items-center justify-center rounded-full border',
@@ -78,7 +78,7 @@ export function TeamPathTimeline({
                   >
                     {outcomeIcon(step.outcome)}
                   </span>
-                  <span className="text-[10px] text-muted-foreground">#{idx + 1}</span>
+                  <span className="text-xs text-muted-foreground">#{idx + 1}</span>
                 </motion.button>
                 {!isLast ? (
                   <div className="mx-1 h-px w-6 shrink-0 bg-border sm:w-10" aria-hidden />

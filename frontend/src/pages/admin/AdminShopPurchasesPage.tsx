@@ -71,7 +71,7 @@ export function AdminShopPurchasesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Магазин наград</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Магазин наград</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">Покупки наград</h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             Кто купил, какой предмет по названию из каталога и сколько единиц — данные из базы.

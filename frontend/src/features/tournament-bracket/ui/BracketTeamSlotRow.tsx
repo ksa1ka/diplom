@@ -129,7 +129,7 @@ export function BracketTeamSlotRow({
             aria-hidden
           />
           {isWinner ? (
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Победа</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Победа</span>
           ) : null}
         </span>
       </button>
@@ -137,7 +137,7 @@ export function BracketTeamSlotRow({
       <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-2 py-1.5">
         <span className="min-w-0 truncate text-sm font-medium">{team.name}</span>
         {isWinner ? (
-          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Победа</span>
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Победа</span>
         ) : null}
       </div>
     )

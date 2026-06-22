@@ -39,7 +39,7 @@ export function AdminSimpleBarChart({ labels, series, className }: AdminSimpleBa
                 )
               })}
             </div>
-            <span className="w-full truncate text-center text-[10px] text-muted-foreground">{label}</span>
+            <span className="w-full truncate text-center text-xs text-muted-foreground">{label}</span>
           </div>
         ))}
       </div>

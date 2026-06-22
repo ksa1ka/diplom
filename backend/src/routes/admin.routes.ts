@@ -6,6 +6,7 @@ import * as adminSupportController from '../controllers/adminSupportController.j
 import { requireAuthWithRoles } from '../middleware/roleMiddleware.js'
 import { validateBody, validateParams, validateQuery } from '../middleware/validateRequest.js'
 import {
+  adminCreateShopRewardBodySchema,
   adminShopRewardIdParamsSchema,
   adminUpdateShopRewardImageBodySchema,
 } from '../validation/adminRewardValidation.js'
@@ -34,12 +35,24 @@ adminRouter.patch(
 adminRouter.get('/fantasy-teams', ...requireAuthWithRoles(UserRole.ADMIN), adminController.listFantasyTeams)
 adminRouter.get('/shop-purchases', ...requireAuthWithRoles(UserRole.ADMIN), adminController.listRewardPurchases)
 adminRouter.get('/shop-rewards', ...requireAuthWithRoles(UserRole.ADMIN), adminController.listShopRewards)
+adminRouter.post(
+  '/shop-rewards',
+  ...requireAuthWithRoles(UserRole.ADMIN),
+  validateBody(adminCreateShopRewardBodySchema),
+  adminController.createShopReward,
+)
 adminRouter.patch(
   '/shop-rewards/:rewardId',
   ...requireAuthWithRoles(UserRole.ADMIN),
   validateParams(adminShopRewardIdParamsSchema),
   validateBody(adminUpdateShopRewardImageBodySchema),
   adminController.updateShopRewardImage,
+)
+adminRouter.delete(
+  '/shop-rewards/:rewardId',
+  ...requireAuthWithRoles(UserRole.ADMIN),
+  validateParams(adminShopRewardIdParamsSchema),
+  adminController.deleteShopReward,
 )
 
 adminRouter.get(

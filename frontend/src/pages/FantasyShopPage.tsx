@@ -112,7 +112,7 @@ export function FantasyShopPage() {
                 <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 shadow-inner">
                   <Coins className="h-5 w-5 text-primary" aria-hidden />
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Баланс</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Баланс</p>
                     <p className="font-mono text-xl font-bold tabular-nums leading-none text-foreground">{balance}</p>
                   </div>
                   <span className="text-xs font-medium text-muted-foreground">очков</span>

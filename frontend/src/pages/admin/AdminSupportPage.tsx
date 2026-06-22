@@ -141,7 +141,7 @@ export function AdminSupportPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Поддержка</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Поддержка</p>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight">
             <LifeBuoy className="h-7 w-7 text-primary" />
             Обращения пользователей
@@ -237,7 +237,7 @@ export function AdminSupportPage() {
                           : 'mr-auto border border-border bg-card',
                       )}
                     >
-                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                      <p className="mb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                         {m.role === 'ADMIN' ? 'Вы (поддержка)' : 'Пользователь'} ·{' '}
                         {new Date(m.createdAt).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}
                       </p>
